@@ -1,5 +1,6 @@
 #CRUD
 from pathlib import Path
+import os
 
 def showfiles():
     path = Path("")
@@ -67,8 +68,18 @@ def updatefile():
     except Exception as err:
         print(f"An error accured as {err}")
         
-
-
+def deletefile():
+    showfiles()
+    try:
+        name = input("Enter the name of file to delete: ")
+        p = Path(name)
+        if p.exists() and p.is_file():
+            os.remove(p)
+            print("FILE REMOVED SUCCESSFULLY")
+        else:
+            print("File does not exists")
+    except Exception as err:
+        print(f"An error occured as {err}")
 
 
 print("1 - Creting new file ")
@@ -83,3 +94,9 @@ if check == 1:
 
 if check == 2:
     readfile()
+
+if check == 3:
+    updatefile()
+
+if check == 4:
+    deletefile()
